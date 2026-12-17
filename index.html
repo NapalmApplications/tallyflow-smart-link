@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Get TallyFlow</title>
+<meta name="robots" content="noindex">
+<style>
+  :root {
+    --ink: #1b1d22;
+    --ink-muted: #5c6069;
+    --accent: #5e7463;
+    --accent-soft: #eceeec;
+    --bg: #f5f4f1;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    min-height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background: var(--bg);
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    color: var(--ink);
+    text-align: center;
+    padding: 24px;
+  }
+  .card {
+    max-width: 420px;
+    width: 100%;
+  }
+  h1 {
+    font-size: 1.6rem;
+    margin-bottom: 8px;
+    color: var(--ink);
+  }
+  p {
+    color: var(--ink-muted);
+    margin-bottom: 28px;
+  }
+  .btn {
+    display: block;
+    width: 100%;
+    padding: 14px 20px;
+    margin-bottom: 14px;
+    border-radius: 999px;
+    text-decoration: none;
+    font-weight: 600;
+    font-size: 1rem;
+    transition: opacity 0.15s ease;
+  }
+  .btn:active { opacity: 0.85; }
+  .btn-apple {
+    background: var(--accent);
+    color: #ffffff;
+  }
+  .btn-google {
+    background: var(--accent-soft);
+    color: var(--ink);
+    border: 1px solid #dedbd4;
+  }
+  .fallback-note {
+    font-size: 0.8rem;
+    color: var(--ink-muted);
+    margin-top: 8px;
+  }
+</style>
+</head>
+<body>
+  <div class="card">
+    <h1>Get TallyFlow</h1>
+    <p>Redirecting you to your app store…</p>
+    <a class="btn btn-apple" href="https://apps.apple.com/us/app/tallyflow-energy-tracker/id6841765425">Download on the App Store</a>
+    <a class="btn btn-google" href="https://play.google.com/store/apps/details?id=com.napalmapplications.tallyflow">Get it on Google Play</a>
+    <p class="fallback-note">If you're not redirected automatically, tap a button above.</p>
+  </div>
+
+  <script>
+    (function () {
+      var ua = navigator.userAgent || navigator.vendor || window.opera || "";
+      var APPLE_URL = "https://apps.apple.com/us/app/tallyflow-energy-tracker/id6841765425";
+      var GOOGLE_URL = "https://play.google.com/store/apps/details?id=com.napalmapplications.tallyflow";
+
+      // iPhone, iPad, iPod, plus iPadOS 13+ (reports itself as a Mac with touch)
+      var isIOS = /iPad|iPhone|iPod/.test(ua) ||
+                  (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      var isAndroid = /android/i.test(ua);
+
+      if (isIOS) {
+        window.location.replace(APPLE_URL);
+      } else if (isAndroid) {
+        window.location.replace(GOOGLE_URL);
+      }
+      // Desktop / other: no redirect, user sees both buttons.
+    })();
+  </script>
+</body>
+</html>
